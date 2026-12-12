@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云岭声器 · 云南少数民族非遗器乐</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#12100D; --bg2:#1B1712; --card:#211C16; --card2:#262019;
+    --line:#3B3227; --txt:#F2EDE2; --sub:#A79B87; --gold:#D9B88A; --red:#B3402F;
+    --accent:#2E6B57;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    background-image:
+      radial-gradient(1200px 700px at 80% -10%, rgba(217,184,138,.07), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D9B88A' stroke-opacity='0.07'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 16 L40 28 L28 40 L16 28 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .serif{font-family:"Noto Serif SC","SimSun",serif;}
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh; display:grid; grid-template-columns:1.05fr 1fr; gap:40px;
+    align-items:center; padding:0 6vw; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(700px 500px at 30% 50%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%);
+    transition:background .8s; pointer-events:none;
+  }
+  .hero-stage{position:relative; height:72vh; display:flex; align-items:center; justify-content:center; z-index:1;}
+  .hero-poster{
+    position:absolute; max-height:100%; max-width:84%; object-fit:contain;
+    border-radius:6px; opacity:0; transform:translateX(40px) scale(.96);
+    transition:opacity .7s ease, transform .7s ease; filter:drop-shadow(0 24px 50px rgba(0,0,0,.55));
+  }
+  .hero-poster.active{opacity:1; transform:translateX(0) scale(1);}
+
+  .hero-info{position:relative; z-index:1;}
+  .hero-kicker{font-size:13px; letter-spacing:4px; color:var(--gold); margin-bottom:18px;}
+  .hero-title{
+    font-family:"Noto Serif SC",serif; font-weight:900; font-size:clamp(56px,7vw,96px);
+    letter-spacing:10px; line-height:1.05; color:var(--txt);
+  }
+  .hero-title .accent{color:var(--accent); transition:color .6s;}
+  .hero-concept{margin-top:22px; display:inline-flex; align-items:center; gap:12px;}
+  .hero-concept .badge{background:var(--red); color:#fff; font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;letter-spacing:3px;padding:6px 16px;border-radius:2px;}
+  .hero-sub{margin-top:16px; font-size:17px; color:var(--sub); letter-spacing:1px;}
+  .hero-track{margin-top:30px; padding-top:22px; border-top:1px solid var(--line);}
+  .hero-track .h-nation{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;}
+  .hero-track .h-song{font-size:14px;color:var(--gold);margin-top:6px;}
+  .dots{margin-top:26px; display:flex; gap:10px;}
+  .dots button{width:26px;height:3px;background:var(--line);border:0;cursor:pointer;transition:background .3s;border-radius:2px;}
+  .dots button.active{background:var(--accent);}
+  .scroll-hint{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); color:var(--sub); font-size:12px; letter-spacing:2px; z-index:2;}
+
+  /* ============ DETAIL ============ */
+  .detail-section{padding:60px 6vw 90px;}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:30px;}
+  .sec-head h2{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;letter-spacing:3px;}
+  .sec-head .en{font-size:12px;color:var(--sub);letter-spacing:3px;text-transform:uppercase;}
+
+  .detail-wrap{display:grid;grid-template-columns:280px 1fr;gap:26px;}
+  .track-list{display:flex;flex-direction:column;gap:12px;}
+  .track{
+    display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:8px;padding:10px;cursor:pointer;transition:border-color .2s,background .2s;
+  }
+  .track:hover{background:var(--card2);}
+  .track.active{border-color:var(--accent);background:var(--card2);}
+  .track .thumb{width:52px;height:70px;border-radius:4px;overflow:hidden;background:var(--bg2);flex:none;}
+  .track .thumb img{width:100%;height:100%;object-fit:contain;}
+  .track .meta{min-width:0;}
+  .track .meta .n{font-family:"Noto Serif SC",serif;font-weight:700;font-size:14px;}
+  .track .meta .i{font-size:11.5px;color:var(--sub);margin-top:3px;}
+  .track .idx{font-size:11px;color:var(--red);font-weight:600;margin-right:3px;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;}
+  .panel-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;}
+  .poster{background:var(--bg2);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:12px;}
+  .poster img{max-width:100%;max-height:520px;object-fit:contain;}
+
+  .info{display:flex;flex-direction:column;gap:16px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{font-size:11.5px;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 11px;}
+  .tag.alt{border-color:var(--line);color:var(--sub);}
+  .info h3{font-family:"Noto Serif SC",serif;font-weight:900;font-size:30px;letter-spacing:1px;}
+  .info .song{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--gold);font-weight:600;margin-top:4px;}
+  .info .genre{font-size:12.5px;color:var(--sub);margin-top:4px;}
+
+  .block h4{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .block h4::before{content:"";width:14px;height:2px;background:var(--red);display:inline-block;}
+  .block p{font-size:13.5px;line-height:1.8;color:var(--txt);}
+
+  .player{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px;}
+  .player .p-title{font-size:12px;color:var(--sub);letter-spacing:1px;margin-bottom:10px;}
+  .player audio{width:100%;height:42px;}
+  .player .p-note{font-size:11.5px;color:var(--sub);line-height:1.6;margin-top:8px;}
+
+  .lyrics{background:rgba(217,184,138,.06);border:1px dashed var(--line);border-radius:8px;padding:14px 16px;}
+  .lyrics .ly-note{font-size:12.5px;color:var(--sub);line-height:1.7;}
+
+  footer{padding:30px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--sub);}
+  footer .f-concept{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:3px;}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:20px;min-height:auto;padding-top:50px;}
+    .hero-stage{height:50vh;}
+    .detail-wrap,.panel-grid{grid-template-columns:1fr;}
+    .poster img{max-height:340px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-stage" id="heroStage"></div>
+  <div class="hero-info">
+    <div class="hero-kicker">25 级视传编排设计 · 课程作业</div>
+    <h1 class="hero-title">云岭<span class="accent">声器</span></h1>
+    <div class="hero-concept"><span class="badge">字塑器，纹载声</span></div>
+    <div class="hero-sub">云南少数民族非遗器乐文化活化设计</div>
+    <div class="hero-track">
+      <div class="h-nation" id="heroNation"></div>
+      <div class="h-song" id="heroSong"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="scroll-hint">下滑聆听 ↓</div>
+</section>
+
+<!-- DETAIL -->
+<section class="detail-section" id="detail">
+  <div class="sec-head"><h2>六族器乐 · 聆听</h2><span class="en">Six Ethnic Instruments</span></div>
+  <div class="detail-wrap">
+    <nav class="track-list" id="trackList"></nav>
+    <div class="panel">
+      <div class="panel-grid">
+        <div class="poster" id="posterBox"></div>
+        <div class="info" id="infoBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-concept">字塑器，纹载声</span>
+  <span>小组成员：许志豪 王昌远 · 音频为嵌入文件，供课程作业展示使用</span>
+</footer>
+
+<audio id="gAudio" controls preload="metadata"></audio>
+
+<script>
+const TRACKS = [
+  {
+    id:1, nation:"傣族", script:"傣泐文", instrument:"葫芦丝", alt:"傣名：筚朗叨",
+    song:"《月光下的凤尾竹》", genre:"吹奏乐 · 葫芦丝独奏", slogan:"傣乡之声", accent:"#2E6B57",
+    poster:"p1_dai.png",
+    audio:"dai_yueguang.mp3",
+    introInst:"吹管类非遗乐器，以天然葫芦作气斗，连接多根紫竹音管，靠簧片振动发声，音色温润空灵、柔美婉转，是傣族最具代表性的民间乐器。",
+    introSong:"施光南作曲，葫芦丝经典名曲。旋律舒缓柔美，描绘月光洒在凤尾竹林、枝叶轻摇的傣乡夜色，是了解傣族器乐最普及的一曲。",
+    label:"《月光下的凤尾竹》葫芦丝民乐版", note:"",
+    lyric:"本曲为葫芦丝器乐曲，无演唱歌词。"
+  },
+  {
+    id:2, nation:"佤族", script:"佤文（拉丁拼音文字）", instrument:"木鼓", alt:"佤语：克罗／库洛",
+    song:"《拉木鼓歌》", genre:"打击乐 · 仪式歌舞", slogan:"阿佤之声", accent:"#B3121F",
+    poster:"p2_wa.png",
+    audio:"wa_mugu.mp3",
+    introInst:"佤族神圣打击乐器，以整段树干掏空凿成圆筒，斜置于三脚木架之上，以木槌敲击鼓面与鼓腔，鼓声雄浑厚重、回荡山谷，在佤族信仰中沟通神灵。",
+    introSong:"拉木鼓仪式中传唱的歌舞曲调。配合选木、砍木、拉木、凿鼓的节庆过程，众人牵手呼应、齐唱呐喊，节奏强烈、声势浩大，是佤族祭神与丰收庆典的声音核心。",
+    label:"试听 · 佤族民歌《木鼓敲起来》", note:"原曲《拉木鼓歌》为拉木鼓仪式曲调，公开单曲暂缺；此处以同民族佤族民歌木鼓录音试听，风格相近。",
+    lyric:"仪式曲调，唱词随拉木鼓场景即兴呼应，无固定印行歌词。"
+  },
+  {
+    id:3, nation:"白族", script:"方块白文（汉字系白文）", instrument:"龙头三弦", alt:"白语名：匈子加",
+    song:"《火烧松明楼》", genre:"弹拨乐 · 大本曲伴奏", slogan:"洱乡之声", accent:"#2B4C7E",
+    poster:"p3_bai.png",
+    audio:"bai_baidiao.mp3",
+    introInst:"弹拨类非遗乐器，琴头雕龙头为鲜明标志，三弦音色清亮醇厚、穿透力强，是白族民歌、大本曲弹唱的主要伴奏乐器。",
+    introSong:"白族大本曲传统曲目，取材《火烧松明楼》白族民间故事。表演时一人持扇演唱、一人弹三弦伴奏；唱词采用山花体“三七一五”格律，以白语叙事抒情，汉语穿插说白。",
+    label:"试听 · 白族调《白族调》", note:"大本曲传统曲目《火烧松明楼》公开单曲暂缺；此处以白族民间白族调录音试听，三弦伴奏与唱腔风格相近。",
+    lyric:"大本曲为白语山花体长篇叙事唱本，全本唱词篇幅较长，此处不录。"
+  },
+  {
+    id:4, nation:"纳西族", script:"东巴文（象形）", instrument:"苏古笃", alt:"古老弹拨乐器",
+    song:"《白沙细乐》", genre:"古典器乐合奏", slogan:"雪山之声", accent:"#2E5C8A",
+    poster:"p4_na.png",
+    audio:"naxi_baisha.m4a",
+    introInst:"纳西族古老弹拨非遗乐器，形制古朴，音色深沉悠远，是纳西古典音乐《白沙细乐》合奏中的骨干弹拨乐器。",
+    introSong:"纳西族古典音乐套曲（纳西语“崩石细哩”），相传源于元代，被音乐界称为“中国音乐的活化石”。多用于丧祭与重大仪式，以器乐合奏为主，含《笃》《一封书》《三思吉》等曲牌。",
+    label:"纳西古乐现场 · 序曲《笃》（白沙细乐套曲）", note:"",
+    lyric:"古典器乐套曲，以合奏为主，无固定演唱歌词。"
+  },
+  {
+    id:5, nation:"景颇族", script:"景颇文", instrument:"吐良", alt:"竹制横吹管乐",
+    song:"《目瑙纵歌调》", genre:"吹奏乐 · 节庆歌舞", slogan:"景颇之声", accent:"#C8102E",
+    poster:"p5_jing.png",
+    audio:"jing_munao.mp3",
+    introInst:"景颇族竹制横吹乐器，以长节糯竹制成，管身无指孔，凭气息与两端开闭控制音高，音域可达两个八度，音色清越通透、山野气息浓厚，常模仿鸟鸣与山歌。",
+    introSong:"目瑙纵歌盛会中的歌舞曲调。节日上洞巴、吐良、锣鼓齐鸣，男女盛装列队环舞，旋律雄健欢腾、节奏铿锵，象征景颇人的力量与团结。",
+    label:"试听 · 景颇舞曲《目瑙纵歌》", note:"原曲为吐良吹奏的目瑙节庆古调；公开平台以目瑙纵歌舞曲录音为主，此处试听其节庆歌舞氛围。",
+    lyric:"节庆歌舞曲，仪式叙事古歌称“勒唻”，由祭司（董萨/斋瓦）在目瑙场合吟唱；日常舞曲多为器乐合奏与即兴唱和。"
+  },
+  {
+    id:6, nation:"迪庆藏族", script:"藏文（迪庆藏区通用藏文）", instrument:"扎木聂", alt:"六弦弹拨乐器",
+    song:"《弦子调》", genre:"弹拨乐 · 弦子歌舞", slogan:"高原之声", accent:"#D9A441",
+    poster:"p6_zang.png",
+    audio:"zang_xianzi.mp3",
+    introInst:"藏族经典六弦弹拨乐器，琴身长柄、音箱蒙皮，音色浑厚绵长、共鸣饱满，为锅庄、弦子歌舞伴奏，是高原藏族歌舞音乐的代表乐器。",
+    introSong:"迪庆民间弦子舞曲，集乐器、演唱、舞蹈于一体。曲调悠扬婉转，舞步步伐轻盈，男女老少围圈而舞，是迪庆藏族群众最喜爱、传唱最广的民间歌舞曲调。",
+    label:"《藏族弦子》", note:"",
+    lyric:"弦子舞曲多为民间弹唱，唱词即兴祝福，无固定印行歌词。"
+  }
+];
+
+const gAudio=document.getElementById("gAudio");
+let heroIdx=0, detailIdx=0;
+
+/* ---- Hero 轮播 ---- */
+const stage=document.getElementById("heroStage");
+const dots=document.getElementById("dots");
+TRACKS.forEach((t,i)=>{
+  const img=document.createElement("img");
+  img.className="hero-poster"; img.src=t.poster; img.alt=t.nation+t.instrument;
+  stage.appendChild(img);
+  const d=document.createElement("button");
+  d.addEventListener("click",()=>{heroIdx=i;renderHero();});
+  dots.appendChild(d);
+});
+
+function renderHero(){
+  const t=TRACKS[heroIdx];
+  document.documentElement.style.setProperty("--accent",t.accent);
+  [...stage.children].forEach((el,i)=>el.classList.toggle("active",i===heroIdx));
+  [...dots.children].forEach((el,i)=>el.classList.toggle("active",i===heroIdx));
+  document.getElementById("heroNation").textContent=`${t.nation} · ${t.instrument}`;
+  document.getElementById("heroSong").textContent=`${t.song}　·　${t.slogan}`;
+}
+setInterval(()=>{heroIdx=(heroIdx+1)%TRACKS.length;renderHero();},5000);
+
+/* ---- 详情：全局单播放器，切歌先暂停旧曲 ---- */
+const listEl=document.getElementById("trackList");
+const posterBox=document.getElementById("posterBox");
+const infoBox=document.getElementById("infoBox");
+
+function renderList(){
+  listEl.innerHTML=TRACKS.map((x,i)=>`
+    <div class="track ${i===detailIdx?'active':''}" data-i="${i}">
+      <div class="thumb"><img src="${x.poster}" alt="${x.nation}${x.instrument}"></div>
+      <div class="meta">
+        <div class="n"><span class="idx">0${x.id}</span>${x.nation}</div>
+        <div class="i">${x.instrument} · ${x.slogan}</div>
+      </div>
+    </div>`).join("");
+  listEl.querySelectorAll(".track").forEach(el=>el.addEventListener("click",()=>selectTrack(+el.dataset.i)));
+}
+
+function renderDetail(){
+  const t=TRACKS[detailIdx];
+  posterBox.innerHTML=`<img src="${t.poster}" alt="${t.nation}${t.instrument}">`;
+  infoBox.innerHTML=`
+    <div class="tags">
+      <span class="tag">${t.nation}</span>
+      <span class="tag alt">${t.script}</span>
+      <span class="tag alt">${t.slogan}</span>
+    </div>
+    <div>
+      <h3>${t.instrument}</h3>
+      <div class="song">${t.song}</div>
+      <div class="genre">${t.genre}　·　${t.alt}</div>
+    </div>
+    <div class="block"><h4>乐器介绍</h4><p>${t.introInst}</p></div>
+    <div class="block"><h4>乐曲介绍</h4><p>${t.introSong}</p></div>
+    <div class="block">
+      <h4>聆听</h4>
+      <div class="player">
+        <div class="p-title" id="pLabel"></div>
+        <div id="gSlot"></div>
+        <div class="p-note" id="pNote"></div>
+      </div>
+    </div>
+    <div class="block"><h4>歌词 / 说明</h4><div class="lyrics"><div class="ly-note" id="lyNote"></div></div></div>`;
+  document.getElementById("pLabel").textContent=t.label;
+  document.getElementById("pNote").textContent=t.note||"";
+  document.getElementById("lyNote").textContent=t.lyric;
+  document.getElementById("gSlot").appendChild(gAudio);
+}
+
+function selectTrack(i){
+  detailIdx=i;
+  // 关键：切换曲目时先暂停上一首，再装载新曲目（不自动播放，等用户点播放）
+  gAudio.pause();
+  gAudio.removeAttribute("src");
+  gAudio.src=TRACKS[i].audio;
+  gAudio.load();
+  renderList();
+  renderDetail();
+}
+
+/* 初始：详情主播放器绑定全局 gAudio；仅一个实例，切歌先暂停旧曲 */
+renderHero();
+renderList();
+renderDetail();
+gAudio.src=TRACKS[0].audio;
+gAudio.load();
+</script>
+</body>
+</html>
